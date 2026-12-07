@@ -14,7 +14,7 @@ ham <- if (grepl("\\.csv$", VERI_DOSYASI, ignore.case = TRUE)) {
 }
 
 gerekli <- unique(c(IL, YIL, BAGIMLI, EGITIM_TOPLAM, EGITIM_KADIN, EGITIM_ERKEK,
-                    EGITIM_PAY, NUFUS_15, KONTROLLER_LOG, KONTROLLER))
+                    EGITIM_PAY, NUFUS_15, NUFUS_15_K, NUFUS_15_E, KONTROLLER_LOG, KONTROLLER))
 eksik <- setdiff(gerekli, names(ham))
 if (length(eksik) > 0) {
   stop("Veride bulunamayan sütunlar (R/ayarlar.R'deki adları güncelle):\n  ",
@@ -38,7 +38,8 @@ log_al <- function(x, ad) {
   if (sorunlu > 0) warning(ad, ": ", sorunlu, " gözlem sıfır/negatif, log NA yapıldı.")
   ifelse(x > 0, log(x), NA_real_)
 }
-for (v in c(EGITIM_TOPLAM, EGITIM_KADIN, EGITIM_ERKEK, NUFUS_15, KONTROLLER_LOG)) {
+for (v in c(EGITIM_TOPLAM, EGITIM_KADIN, EGITIM_ERKEK, NUFUS_15, NUFUS_15_K, NUFUS_15_E,
+            KONTROLLER_LOG)) {
   veri[[paste0("ln_", v)]] <- log_al(veri[[v]], v)
 }
 

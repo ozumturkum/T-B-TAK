@@ -24,7 +24,7 @@ Türkiye'de il düzeyindeki çalışmaların çoğu tek bir yılın kesitsel ver
 | Değişken | Rolü | Kaynak | Not |
 |---|---|---|---|
 | Kişi başı GSYH (reel, ln) | Bağımlı | TÜİK Bölgesel İstatistikler | TÜFE ile 2013 fiyatlarına çevrildi |
-| Eğitim durumu, 15+ nüfus | Ana bağımsız | TÜİK | Her kademedeki kişi sayısı; kadın, erkek, toplam. Referans: okul bitirmeyenler |
+| Eğitim durumu, 15+ nüfus | Ana bağımsız | TÜİK | Her kademedeki kişi sayısı; kadın, erkek, toplam. Referans: okuma yazma bilen fakat bir okul bitirmeyenler |
 | 15+ nüfus (ln) | Ölçek kontrolü | TÜİK | Kişi sayıları nüfusla büyüdüğü için |
 | Kredi, mevduat | Kontrol | TBB | Kişi başı reel |
 | İhracat, ithalat | Kontrol | TÜİK dış ticaret | Firma merkezine göre derlenir |
@@ -32,7 +32,7 @@ Türkiye'de il düzeyindeki çalışmaların çoğu tek bir yılın kesitsel ver
 | İşsizlik, istihdam | Kontrol (değerlendiriliyor) | TÜİK HİA | İBBS-2 düzeyinde |
 | Ar-Ge harcaması | Kontrol (değerlendiriliyor) | TÜİK | İBBS-2, yalnız 2018–2024 |
 
-Veri dosyası (`Panel_Veri_2013_2024_v4.xlsx`) repoda yer almaz; talep halinde paylaşılır. Çalıştırmak için dosyayı `data/raw/` klasörüne koyun.
+Veri dosyası (`Panel_Veri_2013_2024_SON.xlsx`, `Ana_Model` sayfası) repoda yer almaz; talep halinde paylaşılır. Çalıştırmak için dosyayı `data/raw/` klasörüne koyun.
 
 ## Model
 

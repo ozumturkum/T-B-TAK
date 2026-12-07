@@ -9,8 +9,8 @@ dene <- function(ifade) tryCatch(ifade, error = function(e) e)
 
 # --- Alternatif eğitim ölçüleri -------------------------------------
 alternatifler <- list(
-  "Kadın eğitim düzeyleri" = model_formulu(EGITIM_KADIN),
-  "Erkek eğitim düzeyleri" = model_formulu(EGITIM_ERKEK)
+  "Kadın eğitim düzeyleri" = model_formulu(EGITIM_KADIN, nufus = NUFUS_15_K),
+  "Erkek eğitim düzeyleri" = model_formulu(EGITIM_ERKEK, nufus = NUFUS_15_E)
 )
 if (!is.null(EGITIM_PAY)) {
   alternatifler[["Eğitim payları (%)"]] <- model_formulu(EGITIM_PAY, log_egitim = FALSE)

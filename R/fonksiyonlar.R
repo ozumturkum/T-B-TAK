@@ -7,9 +7,9 @@ suppressPackageStartupMessages({
 })
 
 # Model formülü: eğitim değişkenleri + ölçek + kontroller
-model_formulu <- function(egitim, ek = NULL, log_egitim = TRUE) {
+model_formulu <- function(egitim, ek = NULL, log_egitim = TRUE, nufus = NUFUS_15) {
   egt <- if (log_egitim) paste0("ln_", egitim) else egitim
-  sag <- c(egt, paste0("ln_", NUFUS_15), paste0("ln_", KONTROLLER_LOG), KONTROLLER, ek)
+  sag <- c(egt, paste0("ln_", nufus), paste0("ln_", KONTROLLER_LOG), KONTROLLER, ek)
   reformulate(sag, response = BAGIMLI)
 }
 

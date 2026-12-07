@@ -6,7 +6,7 @@ panel <- panel_oku()
 df <- as.data.frame(panel)
 
 degiskenler <- c(BAGIMLI, EGITIM_TOPLAM, EGITIM_KADIN, EGITIM_ERKEK, EGITIM_PAY,
-                 NUFUS_15, KONTROLLER_LOG, KONTROLLER)
+                 NUFUS_15, NUFUS_15_K, NUFUS_15_E, KONTROLLER_LOG, KONTROLLER)
 
 betimsel <- do.call(rbind, lapply(degiskenler, function(v) {
   x <- as.numeric(df[[v]])

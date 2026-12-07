@@ -1,42 +1,50 @@
 # =====================================================================
 # Ayarlar
-# Excel'deki sütun adlarını burada eşleştir. Diğer betikler adları
-# yalnızca buradan okur. Değişken_Sozlugu sayfasındaki adlar farklıysa
-# sadece bu dosyayı güncellemen yeterli.
+# Excel'deki sütun adları burada eşleştirilir. Diğer betikler adları
+# yalnızca buradan okur. Sütun adları Degisken_Sozlugu sayfasındakilerdir.
 # =====================================================================
 
 # Veri dosyası (.xlsx veya .csv). TUBITAK_VERI ortam değişkeniyle de verilebilir.
-VERI_DOSYASI <- Sys.getenv("TUBITAK_VERI", "data/raw/Panel_Veri_2013_2024_v4.xlsx")
-VERI_SAYFASI <- "Panel"   # yalnızca .xlsx için
+VERI_DOSYASI <- Sys.getenv("TUBITAK_VERI", "data/raw/Panel_Veri_2013_2024_SON.xlsx")
+VERI_SAYFASI <- "Ana_Model"   # yalnızca .xlsx için
 
 # Panel indeksleri
-IL  <- "il"
+IL  <- "il_kodu"
 YIL <- "yil"
 
-# Bağımlı değişken: reel kişi başı GSYH'nin logu (2013 fiyatları, TÜFE ile)
+# Bağımlı değişken: reel kişi başı GSYH'nin logu (2013 fiyatları, Türkiye TÜFE ile)
 BAGIMLI <- "ln_kbgsyh_reel"
 
 # Ana bağımsız değişken: 15+ nüfusta bitirilen eğitim düzeyine göre KİŞİ SAYISI.
-# Referans grup (modele girmeyen): okuma yazma bilmeyen ve okul bitirmeyenler.
-# Betik bu sütunların logunu alır (ln_ öneki ekler).
-EGITIM_TOPLAM <- c(
-  "egt_ilkokul_t", "egt_ilkogretim_t", "egt_ortaokul_t", "egt_lise_t",
-  "egt_yuksekokul_fakulte_t", "egt_yuksek_lisans_t", "egt_doktora_t"
-)
-EGITIM_KADIN <- sub("_t$", "_k", EGITIM_TOPLAM)
-EGITIM_ERKEK <- sub("_t$", "_e", EGITIM_TOPLAM)
-
-# Sağlamlık için eğitim payları (yüzde). Kullanılmayacaksa NULL bırak.
-EGITIM_PAY <- NULL   # örn: sub("^egt_", "pay_", EGITIM_TOPLAM)
+# Referans grup (modele girmeyen): okuma yazma bilen fakat bir okul bitirmeyenler.
+# "Bilinmeyen" kategorisi modele alınmaz. Betik bu sütunların logunu alır (ln_ öneki).
+EGITIM_DUZEYLERI <- c("okuryazar_degil", "ilkokul", "ilkogretim", "ortaokul",
+                      "lise", "universite", "yukseklisans", "doktora")
+EGITIM_TOPLAM <- paste0("egt_", EGITIM_DUZEYLERI, "_t")
+EGITIM_KADIN  <- paste0("egt_", EGITIM_DUZEYLERI, "_k")
+EGITIM_ERKEK  <- paste0("egt_", EGITIM_DUZEYLERI, "_e")
 
 # Ölçek kontrolü: kişi sayıları nüfusla birlikte büyüdüğü için 15+ nüfusun logu eklenir.
-NUFUS_15 <- "nufus_15_ustu"
+# Kadın ve erkek modellerinde kendi 15+ nüfusları kullanılır.
+NUFUS_15   <- "egt_15p_t"
+NUFUS_15_K <- "egt_15p_k"
+NUFUS_15_E <- "egt_15p_e"
+
+# Sağlamlık için eğitim payları (%). Kullanılmayacaksa NULL bırak.
+EGITIM_PAY <- c("pay_lise_t", "pay_yuksekogretim_t")
 
 # Logu alınacak kontrol değişkenleri
-KONTROLLER_LOG <- c("kredi_kisibasi_reel", "ihracat_bin_usd")
+KONTROLLER_LOG <- c("kredi_kb_reel_2013tl", "ihracat_bin_usd")
 
 # Olduğu gibi girecek kontrol değişkenleri (oranlar vb.)
 KONTROLLER <- c("net_goc_hizi", "kentlesme_orani")
+
+# Danışman kararı bekleyenler (eklenecekse yukarıdaki listelere taşı):
+#   issizlik_ibbs2             İBBS-2 düzeyinde, standart hatalar bölgeye göre kümelenmeli
+#   arge_kb_reel_2013tl_ibbs2  İBBS-2, yalnız 2018-2024
+#   yasam_suresi               yalnız 2013, 2014, 2017, 2020, 2023
+#   elektrik_kb_kwh            üretim yerine kişi başı tüketim
+#   disa_aciklik               ihracat yerine alternatif
 
 # Çıktı klasörü
 CIKTI <- "output/tablolar"

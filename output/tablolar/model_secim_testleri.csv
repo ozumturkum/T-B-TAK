@@ -1,0 +1,6 @@
+"test","istatistik","p","h0","not"
+"F testi (FE vs havuzlanmış)",35.1213605199681,2.64727676591035e-221,"İl etkileri yok, havuzlanmış EKK yeterli",""
+"Breusch-Pagan LM (RE vs havuzlanmış)",1801.57730943436,0,"Rassal il etkisi yok",""
+"Hausman (FE vs RE)",177.62672776892,5.17232223201345e-31,"RE tutarlı (FE ile RE farkı sistematik değil)",""
+"Dirençli Hausman (yardımcı regresyon)",268.437584723533,9.36057351293521e-50,"RE tutarlı",""
+"Yıl etkileri F testi (iki yönlü vs tek yönlü FE)",85.6000981031067,3.21455006742843e-130,"Yıl etkileri yok",""
