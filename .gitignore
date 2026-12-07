@@ -1,0 +1,21 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Veri repoda tutulmaz (talep halinde paylaşılır)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.xlsx
+*.xls
+~$*
+
+# Model nesneleri
+*.rds
+
+# Sistem
+.DS_Store
+Thumbs.db
