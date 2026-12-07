@@ -19,3 +19,6 @@ data/processed/*
 # Sistem
 .DS_Store
 Thumbs.db
+
+# Sonuç tabloları (veri temizlenip sonuçlar kesinleşene kadar paylaşılmaz)
+output/tablolar/*.csv

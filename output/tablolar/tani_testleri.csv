@@ -1,6 +1,0 @@
-"test","istatistik","p","h0","not"
-"Wooldridge otokorelasyon (FE)",389.917098661455,3.1076965795449e-72,"Hata terimlerinde otokorelasyon yok",""
-"Breusch-Godfrey/Wooldridge (FE)",216.679350595071,4.79431365042691e-49,"Otokorelasyon yok",""
-"Pesaran CD (yatay kesit bağımlılığı)",-1.70513967172696,0.0881683782204507,"İller arası yatay kesit bağımlılığı yok",""
-"Pesaran CIPS birim kök (bağımlı değişken)",-2.62367201147132,0.01,"Birim kök var (durağan değil)",""
-"Im-Pesaran-Shin birim kök (bağımlı değişken)",12.5580187182243,1,"Tüm illerde birim kök var",""
